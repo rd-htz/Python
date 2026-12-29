@@ -1,0 +1,284 @@
+\documentclass[10pt]{scrartcl}
+\usepackage[paperheight=16cm,paperwidth=12cm,textwidth=10cm]{geometry}
+\usepackage[ngerman]{babel}
+
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath}
+%\usepackage{minted}
+\usepackage{tcolorbox}
+\tcbuselibrary{hooks, minted} % Python skripting
+
+\newtcblisting{codeblock}[2][]{
+  minted options app={mathescape, linenos, fontsize=\footnotesize, numbersep=5pt},  
+  minted language=#2,
+  #1,
+  listing only
+}
+
+% Kopfzeile
+\usepackage[automark,headsepline]{scrlayer-scrpage}
+
+% PDF-Metadaten und Links
+\usepackage[
+    hidelinks,
+    pdftitle={Titel der Arbeit},
+    pdfauthor={Vorname Nachname}
+]{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    pdftitle={Overleaf Example},
+    pdfpagemode=FullScreen,
+    }
+
+\clearpairofpagestyles
+% Schriftgröße der Kopfzeile
+\setkomafont{pagehead}{\footnotesize}
+
+% --------------------------------------------------
+% Kopf- und Fußzeilen ab Seite 2
+% --------------------------------------------------
+
+% Vorhandene Kopf- und Fußzeilen löschen
+\clearpairofpagestyles
+
+% Kopfzeile
+\ihead{Ralf Dorn}
+\chead{Pythonskript}
+%\ohead{\pagemark}
+
+% Fußzeile bleibt leer
+\ifoot{}
+\cfoot{\pagemark}
+\ofoot{}
+
+% Kopfzeile auf normalen Seiten aktivieren
+\pagestyle{scrheadings}
+
+\setlength{\parindent}{0pt} % keine Einrückungen am Absatzanfang
+
+% --------------------------------------------------
+% Dokument
+% --------------------------------------------------
+\begin{document}
+
+% --------------------------------------------------
+% Deckblatt
+% --------------------------------------------------
+
+\begin{titlepage}
+    \thispagestyle{empty}
+
+    \begin{center}
+        {\large Gymnasium Strausberg II \par}
+        \vspace{0.5cm}
+
+        {\large Fachbereich Informatik\par}
+        \vspace{2cm}
+
+        {\large Wahlpflichtkurs Informatik \par}
+
+        \vfill
+
+        {\LARGE\bfseries Python\par}
+        \vspace{0.5cm}
+
+        {\large  Eine Einführung\par}
+
+        \vfill
+
+        \vfill
+
+        {\large Strausberg, \today\par}
+    \end{center}
+\end{titlepage}
+
+% Die erste Textseite soll Seite 2 sein
+\setcounter{page}{2}
+
+% --------------------------------------------------
+% Haupttext
+% --------------------------------------------------
+\section{Einleitung}
+
+Es werden hier Gedanken, Links, schöne Skriptbeispiele für die Sprache \textit{Python} abgelegt. \\
+I want to improve my English by writing in English regularly. I would like ChatGPT to correct my mistakes and give me tips on how to express myself more naturally.
+
+\section{Some useful Python Patterns}
+
+\begin{itemize}
+ \setlength{\itemsep}{0em} 
+    \item Python is generally slower and uses more memory than C++
+    \item the Python interpreter CPython is slow, whereas PyPy is significantly faster
+    \item for faster input use \texttt{stdin.readline()} instgead of \texttt{input()}
+    \item the built-in recursion limit is 1000, this is too low
+    \item recursion in Python is very slow
+\end{itemize}
+\newpage
+\textbf{Patterns} \\[8pt]
+\textcolor{blue}{Reading input}
+
+\begin{codeblock}{python}
+a = int(input()) # One integer on a line
+a, b, c, = map(int, input().split()) # Multiple integers on a line
+a = list(map(int, input().split()) # List of integers on a line
+\end{codeblock}
+
+\textcolor{blue}{Faster input}
+
+\begin{codeblock}{python}
+from sys import stdin
+input = stdin.readline
+\end{codeblock}
+
+\newpage
+\section{Python challenge}
+
+In the following capture you can test your python knowledge. Analyze the code snippets and give the right answer. \\[5pt]
+Task 1:\\[-17pt]
+\begin{codeblock}{python}
+# Find the mistake. Comment your answer.
+i = 1
+while i <= 5:
+    print(i)
+\end{codeblock}
+\newpage
+Task 2:\\[-17pt]
+\begin{codeblock}{python}
+# What is the output?
+x = "Python"
+print(x[1:4])
+# A: Pyt    B: tho
+# C: yth    D: ytho
+\end{codeblock}
+
+Task 3:\\[-17pt]
+\begin{codeblock}{python}
+# What is the output?
+x = "Python"
+print(x[1:4])
+# A: Pyt    B: tho
+# C: yth    D: ytho
+\end{codeblock}
+
+\newpage
+\section{Recursion and recursive Functions}
+I want to start with a quote: (Quelle: \href{https://www.python-kurs.eu/python3\_rekursive\_funktionen.php}{Recursion})\\
+
+\footnotesize{\glqq Rekursion hat etwas mit Unendlichkeit zu tun. Ich weiß, dass Rekursion etwas mit Unendlichkeit zu tun hat. Ich glaube, ich weiß, dass Rekursion etwas mit Unendlichkeit zu tun hat. Er ist sich sicher, dass ich weiß, dass Rekursion etwas mit Unendlichkeit zu tun hat. Wir bezweifeln, dass er sicher ist, dass ich weiß ..." Wir glauben, dass wir Sie jetzt davon überzeugt haben, dass wir mit diesem Beispiel einer Rekursion aus der natürlichen Sprache für immer weitermachen können. Rekursion ist nicht nur ein grundlegendes Merkmal der natürlichen Sprache, sondern auch der kognitiven Fähigkeiten des Menschen. Unsere Denkweise basiert auf rekursiven Denkprozessen.\grqq}\\
+
+\noindent
+The term \glqq recursion\grqq is derived from the Latin verb \glqq recurerre\grqq, meaning \glqq to run back (zurücklaufen)\grqq.\\
+
+\noindent
+In computer science, recursion occurs when a function calls itself. The recursive calls continue until a base case is reached. The base case defines the condition under which the recursion stops.
+
+You can see how this works in the following example:
+
+\begin{equation*}
+    n! = n\cdot(n-1)!,\; if\; n > 1 \; \text{and} \; 0! = 1
+\end{equation*}
+In  python 
+\begin{codeblock}{python}
+def Fakultät(n):
+    if n == 1:
+        return 1
+    else:
+        return n * Fakultät(n-1)
+    
+print(Fakultät(4))
+
+% Ausgabe: 24
+\end{codeblock}
+
+Hint: You can visualize the rekursion tree with the package \textit{Invocation Tree}. Look \href{https://www.python-kurs.eu/python3_rekursive_funktionen.php}{here:} \\
+
+\begin{comment}
+    
+Visualisierung mit Invocation Tree
+Im folgenden Beispiel verwenden wir das ausgezeichnete Paket invocation_tree, das von Bas Terwijn entwickelt wurde.
+
+invocation_tree visualisiert die Abfolge von Funktionsaufrufen und Rückgaben während der Ausführung eines Python-Programms.
+\end{comment}   
+
+\textbf{Aufgabe: Fibonacchi Folge}\\[3pt]
+Implementiere die Folge der Zahlen 1,1,2,3,5,8,13,...!\\
+
+Es ist üblich die Fakultät auf das Argument 0 zu erweitern: Wir definieren \glqq 0!\grqq\;als \glqq 1\grqq\;zu definieren, da es genau eine Permutation von Nullobjekten gibt, d.h. wenn nichts permutieren soll, bleibt \glqq Alles\grqq\;an Ort und Stelle.\\
+
+In Python sieht das dann wie folgt aus:
+\begin{codeblock}{python}
+def Fakultät(n):
+    if n == 0:
+        return 1
+    else:
+        return n * Fakultät(n-1)
+    
+print(Fakultät(4))
+
+% Ausgabe: 24
+\end{codeblock}
+\newline
+Und wozu braucht man das? Eine immer wieder gern gestellte Frage. Man nehme mal an, wir mischen ein Kartenspiel mit 52 Karten. Wenn man jetzt die Karten in eine bestimmte Reihenfolge gebracht hat, dann behaupte ich, dass diese Reihenfolge mit hoher Wahrscheinlichkeit noch niemals im Laufe der Menschheitsgeschichte existiert hat. Wie kommt man darauf? Das erscheint ziemlich fragwürdig. Und was hat das mit Fakultät zu tun? Ganz einfach. Betrachten wir z.\,B. mal die Bücher in einem Regal. Wir wollen uns fragen...  \\
+
+\textbf{Aufgabe: Schätze die Wahrscheinlichkeit ab, mit der eine bestimmte Kartenreihenfolge nach dem Mischen schonmal in einem Spiel aufgetreten ist. Wir nehmen an, dass bisher rund 100 Mrd. Menschen auf der Erde gelebt haben, die etwa zu einem Promille Karten spielen. Wenn wir nun annehmen, dass jeder dieser Menschen einmal ein Kartenspiel mischt und diese alle verschieden sortiert sind, dann kannst du die Wahrscheinlichkeit ausrechnen, mit der eine dieser Anordnungen in meiner gemischten Folge auftritt.  }\\
+
+Eine andere Frage ist die folgende interessante Rundreiseproblematik. Rundreiseproblem.... \\
+
+Für die Mathematik hat folgendes Problem Relevanz. Möchtest du wissen wieviele mögliche k-elementige Teilmengen aus einer n-elementigen Menge gibt (z.\,B. Auswahl von 4 Personen aus einer Gruppe von 10 Schülern) so ist das der Binonialkoeffizient $\binom{n}{k}$. Dieser berechnet sich
+\begin{equation*}
+    \binom{n}{k}=\frac{n!}{k!(n-k)!}
+\end{equation*}
+
+\vspace{12pt}
+So, nun zurück zu den Rekursionen. Hier ein paar Übungen!\\[-8pt]
+
+\begin{enumerate}
+\setlength{\itemsep}{0em}
+\item Überlege dir eine rekursive Version der Funktion $f(n) = 3 \cdot n$
+\item Schreibe eine rekursive Python-Funktion, die die Summe der ersten n ganzen Zahlen zurückgibt. (Hinweis: Die Funktion ähnelt der Fakultätsfunktion!)
+\item Das Begrüßungsproblem:\\ 
+Stell dir vor du wirst 18 Jahre alt und du möchtest das ordentlich feiern. Du lädst 65 Freunde ein. Nun muss sich jeder mit jedem Begrüßen. Entwickle ein rekursives Programm, welches die Anzahlen der Begrüßungen ermittelt. Hinweis: Überlege zuerst, wieviele Begrüßungen notwendig sind, wenn du zuerst alleine bist (die Anzahl der Begrüßungen wäre dann 0, denn du musst dich nicht selbst begrüßen) und eine erste Person zur Party kommt. Dann kommt die dritte Person. Wieviele Begrüßungen sind notwendig? Verallgemeinere den Fall und implementiere eine Funktion \texttt{anzahlBegrüßungen(n)}.
+\item Potenzen berechnen
+\begin{comment}
+Lösung: 
+\begin{codeblock}{python}
+def power(base, exponent):
+    if exponent == 0:  # Base case
+        return 1
+    else:
+        return base * power(base, exponent - 1)  # Recursive case
+
+print(power(2, 3))
+\end{codeblock}
+\end{comment}
+\item (schwer) Pascalsches Dreieck
+\item ggT
+\begin{comment}
+Lösung: 
+\begin{codeblock}{python}
+def find_gcd(x, y):
+    # Base case: if y is 0, the GCD is x
+    if y == 0:
+        return x
+    # Recursive case: GCD of y and x % y
+    return find_gcd(y, x % y)
+
+print(find_gcd(48, 18))  
+\end{codeblock}
+\end{comment}
+\item Spiele Türme von Hanoi. 
+\item Traversierung von strukturierten Typen (Listen und Bäume) 
+\item Rekursive Zinseszinsrechnung:\\ 
+Gegeben ist ein Kapital von 1000 Euro und ein Zins von 5 \% p.a. Entwickle eine rekursive Funktion \texttt{kapital(n)} für den Kapitalwert nach n Jahren. 
+\item Ein Patient nimmt jeden Morgen 5 mg eines Medikaments ein. Im Laufe des Tages werden 40 \% des Medikamentes vom Körper abgebaut. Die Funktion \texttt{medikamentenmenge(n)} berechnet die Menge des im Körper befindlichen Medikamentes nach n Tagen. 
+\item Eine seltsamer Quadratbaum: 
+Bilde einfügen
+\end{enumerate}
+
+Weitere anspruchsvolle Aufgaben unter \href{https://www.linkedin.com/pulse/pythonic-coding-exercises-recursion-patrick-nicolas-mqbic/}{Übungen}
+
+\end{document}
